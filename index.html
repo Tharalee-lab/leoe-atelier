@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/lion" href="images/lion.png">
+    <title>LEOE — Premium Apparel Manufacturing & Export Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* MINIMAL LUXURY COLOR PROFILE */
+        :root {
+            --brand-purple: #4A154B;       /* Deep Royal Purple Accent */
+            --brand-purple-light: #FBF9FC; /* Soft Editorial Page Background */
+            --brand-gold: #D4AF37;         /* Minimal Branding Accent Lines */
+            --brand-black: #111111;        /* Sharp Clean Typography */
+            --brand-white: #FFFFFF;        /* Absolute White Panels */
+            --brand-line: #EAEAEA;         /* Hairline Invisible Divider Lines */
+            --brand-muted: #777777;        /* Clean Technical Secondary Text */
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #F5F5F5;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            align-items: center;
+            padding: 50px 20px; /* Added side padding for clean viewports */
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* PORTRAIT LOOKBOOK SYSTEM (FLUID CORRECTION FOR MOBILE) */
+        .slide-container {
+            background-color: var(--brand-white);
+            min-height: 940px;
+            width: 100%;
+            max-width: 660px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 75px 50px;
+            border: 1px solid var(--brand-line);
+            margin: 0 auto;
+        }
+
+        /* Minimal Hairline Top Border */
+        .slide-container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background-color: var(--brand-purple);
+        }
+
+        /* Structural Responsive Layout Frameworks */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; width: 100%; }
+        .grid-custom-spec { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start; width: 100%; }
+
+        /* Typography Control */
+        h1 { font-family: var(--font-body); font-size: 64px; font-weight: 700; color: #FFFFFF; letter-spacing: 12px; text-transform: uppercase; margin: 0; line-height: 1; }
+        h2 { font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--brand-black); margin-bottom: 20px; }
+        h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; color: var(--brand-gold); margin-bottom: 10px; }
+        p { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--brand-muted); letter-spacing: 0.1px; }
+        
+        .luxury-tag {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--brand-purple);
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .thin-divider { width: 35px; height: 1px; background-color: var(--brand-gold); margin-bottom: 25px; }
+
+        /* Spec Bullet Layouts */
+        .spec-list { list-style: none; }
+        .spec-list li { font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: 1.5px; color: var(--brand-black); margin-bottom: 15px; display: flex; align-items: center; }
+        .spec-list li::before { content: "—"; color: var(--brand-gold); margin-right: 15px; font-weight: 600; }
+
+        /* Media Viewports & Image Sizing Guard */
+        .image-frame { background-color: var(--brand-purple-light); width: 100%; height: 320px; overflow: hidden; position: relative; border: 1px solid var(--brand-line); }
+        .image-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); filter: grayscale(100%); }
+        .image-frame:hover img { transform: scale(1.02); filter: grayscale(0%); }
+
+        /* Clean Matrix Tables */
+        .table-container { width: 100%; margin-top: 10px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--brand-purple); padding-bottom: 14px; border-bottom: 1px solid var(--brand-black); text-align: left; }
+        td { font-size: 13px; padding: 18px 0; border-bottom: 1px solid var(--brand-line); color: var(--brand-black); font-weight: 500; }
+        td span { color: var(--brand-muted); font-weight: 300; font-size: 12px; display: block; margin-top: 4px; }
+
+        /* Editorial System Footers */
+        .footer { display: flex; justify-content: space-between; align-items: center; width: 100%; border-top: 1px solid var(--brand-line); padding-top: 20px; margin-top: 40px; }
+        .footer-logo { font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--brand-purple); }
+        .footer-page { font-size: 11px; color: var(--brand-muted); letter-spacing: 1px; }
+
+        /* Mobile Layout Shifts - Highly Responsive Breakpoint */
+        @media screen and (max-width: 768px) {
+            body { padding: 15px 10px; gap: 25px; }
+            .slide-container { padding: 45px 24px; min-height: auto; }
+            h1 { font-size: 46px; letter-spacing: 8px; }
+            h2 { font-size: 22px; margin-bottom: 15px; }
+            .grid-2, .grid-custom-spec { grid-template-columns: 1fr; gap: 30px; }
+            .image-frame { height: 280px; } /* Explicit frame height protection on mobile */
+            .mobile-stack-space { margin-bottom: 20px; }
+            .mobile-text-center { text-align: center !important; }
+            .grid-2 style, .grid-custom-spec style { text-align: left !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide-container" style="justify-content: center; text-align: center; background-color: #050505; border: none; padding-top: 80px; padding-bottom: 80px; position: relative; overflow: hidden;">
+
+    <div style="
+        position:absolute;
+        width:100%;
+        max-width:500px;
+        height:500px;
+        background: radial-gradient(circle, rgba(74,21,75,0.30) 0%, rgba(0,0,0,0) 70%);
+        top:50%;
+        left:50%;
+        transform:translate(-50%,-50%);
+        z-index:0;
+    "></div>
+
+    <div style="position: relative; z-index: 2; width: 100%;">
+
+        <img src="images/lion.png" alt="LEOE Logo"
+        style="
+            width:100%;
+            max-width:160px;
+            margin-bottom:25px;
+            object-fit:contain;
+            filter: drop-shadow(0 0 18px rgba(128,0,255,0.25));
+        ">
+
+        <h1 style="
+            padding-left:12px;
+            color:#FFFFFF;
+            letter-spacing:14px;
+            margin-bottom:20px;
+        ">
+            LEOE
+        </h1>
+
+        <p style="
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 12px;
+            color: var(--brand-gold);
+            margin-bottom: 30px;
+            font-weight: 600;
+            padding: 0 10px;
+        ">
+            Let Everyone Own Expression
+        </p>
+
+        <div style="
+            width:60px;
+            height:1px;
+            background-color: rgba(255,255,255,0.2);
+            margin: 0 auto 30px;
+        "></div>
+
+        <p style="
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 20px;
+            color: #F5F5F5;
+            max-width: 100%;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            padding: 0 15px;
+        ">
+            “Crafting Premium Streetwear<br>
+            For Modern Brands & Global Fashion Culture”
+        </p>
+
+        <p style="
+            font-size: 13px;
+            color: #AFAFAF;
+            font-weight: 400;
+            line-height: 1.8;
+            max-width: 100%;
+            margin: 0 auto;
+            letter-spacing: 0.5px;
+            padding: 0 15px;
+        ">
+            Premium Apparel Manufacturing • Embroidery • DTF Printing • Private Label Production • Export Support
+            <br>
+            <span style="
+                font-size:11px;
+                color:#666666;
+                display:inline-block;
+                margin-top:15px;
+                letter-spacing:0.5px;
+                line-height: 1.5;
+            ">
+                Designed For Bold Expression, Creators, Modern Fashion Brands & Streetwear Culture.
+            </span>
+        </p>
+
+    </div>
+</div>
+
+<div class="slide-container">
+    <div>
+        <span class="luxury-tag">01 / Profile</span>
+        <h2>About The Brand</h2>
+    </div>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 30px; width: 100%;">
+        <div class="mobile-stack-space">
+            <div class="thin-divider"></div>
+            <p style="font-size: 15px; color: var(--brand-black); font-weight: 500; line-height: 1.7; margin-bottom: 15px;">
+                LEOE is a premium custom clothing and streetwear manufacturing brand focused on quality-driven apparel production.
+            </p>
+            <p style="font-size: 13px; margin-bottom: 15px;">
+                We specialize in modern streetwear, oversized silhouettes, embroidery, and private label manufacturing for fashion brands, boutiques, resellers, and export buyers.
+            </p>
+            <p style="font-size: 13px; font-style: italic; color: var(--brand-purple); font-weight: 500;">
+                Our focus is to deliver premium-quality products with clean finishing, reliable production, and modern design standards.
+            </p>
+        </div>
+        
+        <div class="grid-2" style="align-items: center; border-top: 1px solid var(--brand-line); padding-top: 20px;">
+            <div>
+                <h3>Core Expertise</h3>
+                <p style="color: var(--brand-purple); font-weight: 600; font-size: 13px;">Premium Embroidery & Custom Apparel Printing</p>
+            </div>
+            <div>
+                <h3>Strategic Scaling</h3>
+                <p style="color: var(--brand-purple); font-weight: 600; font-size: 13px;">Bulk Production &amp; Export Support for Brands & Businesses</p>
+            </div>
+        </div>
+    </div>
+    <div class="image-frame" style="height: 240px;">
+        <img src="images/about.png" alt="LEOE Production Workspace">
+    </div>
+    <div class="footer"><div class="footer-logo">LEOE</div><div class="footer-page">02</div></div>
+</div>
+
+<div class="slide-container">
+    <div>
+        <span class="luxury-tag">02 / Enterprise Capabilities</span>
+        <h2>Our Services</h2>
+    </div>
+    <div class="grid-custom-spec" style="flex-grow: 1; align-items: stretch; margin-bottom: 20px;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between;" class="mobile-stack-space">
+            <div>
+                <div class="thin-divider"></div>
+                <ul class="spec-list">
+                    <li>Premium Embroidery Work (logo, anime, name & detailed artwork)</li>
+                    <li>High-Quality Printing Solutions (DTF & custom graphic printing)</li>
+                    <li>Custom Branding for apparel</li>
+                    <li>Tote bag customization with embroidery & printing</li>
+                    <li>Patch and badge application services</li>
+                    <li>Corporate and bulk order customization</li>
+                    <li>Packaging &amp; Branding Support</li>
+                    <li>Wholesale &amp; Export Supply</li>
+                    <li>Towel personalization with premium finishing</li>
+                </ul>
+            </div>
+            <p style="font-size: 12px; font-weight: 500; color: var(--brand-purple); line-height: 1.5; padding-top: 15px; border-top: 1px solid var(--brand-line); margin-top: 15px;">
+                Designed for businesses looking for quality, consistency, and modern apparel production.
+            </p>
+        </div>
+        <div class="image-frame" style="height: 100%; min-height: 320px;">
+            <img src="images/towel.png" alt="LEOE Supply Services">
+        </div>
+    </div>
+    <div class="footer"><div class="footer-logo">LEOE / CAPABILITIES</div><div class="footer-page">03</div></div>
+</div>
+
+<div class="slide-container">
+    <div>
+        <span class="luxury-tag">03 / Core Silhouette</span>
+        <h2>Oversized T-Shirts</h2>
+    </div>
+    <div style="margin-bottom: 20px;">
+        <p style="font-size: 14px; color: var(--brand-black); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Premium Oversized Collection</p>
+        <p style="font-size: 13px;">Modern oversized t-shirts developed with premium fabrics and clean silhouettes suitable for streetwear brands and contemporary fashion collections.</p>
+    </div>
+    <div class="grid-2" style="flex-grow: 1; align-items: stretch; margin-bottom: 10px;">
+        <div style="background-color: var(--brand-purple-light); padding: 25px; border-left: 2px solid var(--brand-gold);">
+            <h3>Details</h3>
+            <ul class="spec-list" style="margin-bottom: 0;">
+                <li style="font-size: 12px; margin-bottom: 12px;">240 GSM Premium Cotton</li>
+                <li style="font-size: 12px; margin-bottom: 12px;">Drop Shoulder Fit</li>
+                <li style="font-size: 12px; margin-bottom: 12px;">Bio Washed Fabric</li>
+                <li style="font-size: 12px; margin-bottom: 12px;">Soft &amp; Durable Finish</li>
+                <li style="font-size: 12px; margin-bottom: 12px;">High-Quality Stitching</li>
+                <li style="font-size: 12px; margin-bottom: 12px;">Comfortable Everyday Wear</li>
+                <li style="font-size: 12px; margin-bottom: 0;">Premium Stitching Quality</li>
+            </ul>
+        </div>
+        <div style="display: flex; flex-direction: column; justify-content: space-between; padding-top: 5px;">
+            <div>
+                <h3>Customization</h3>
+                <p style="font-size: 12px; font-weight: 600; color: var(--brand-purple); letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.8;">
+                   Embroidery Designs &bull; Premium DTF Printing &bull; Custom Artwork Infuse
+                </p>
+            </div>
+            <div class="image-frame" style="height: 260px; margin-top: 20px;">
+                <img src="images/oversizex.jpeg" alt="LEOE 240 GSM Panel">
+            </div>
+        </div>
+    </div>
+    <div class="footer"><div class="footer-logo">LEOE / APPAREL CORE</div><div class="footer-page">04</div></div>
+</div>
+
+<div class="slide-container">
+    <div>
+        <span class="luxury-tag">04 / Heavyweight Fleece</span>
+        <h2>Hoodies &amp; Sweatshirts</h2>
+    </div>
+    <div class="grid-custom-spec" style="flex-grow: 1; align-items: stretch; margin-bottom: 10px;">
+        <div style="display: flex; flex-direction: column; justify-content: space-between;" class="mobile-stack-space">
+            <div>
+                <div class="thin-divider"></div>
+                <h3>Premium Hoodie Collection</h3>
+                <p style="font-size: 13px; margin-bottom: 20px; color: var(--brand-black);">
+                    Heavyweight hoodies and sweatshirts designed for comfort, durability, and premium streetwear aesthetics.
+                </p>
+                <ul class="spec-list">
+                    <li>320–350 GSM Fleece</li>
+                    <li>Relaxed Streetwear Fit</li>
+                    <li>Soft Inner Fleece Finish</li>
+                    <li>Premium Construction</li>
+                </ul>
+            </div>
+            <p style="font-size: 11px; font-weight: 600; color: var(--brand-gold); text-transform: uppercase; letter-spacing: 1px; border-top: 1px solid var(--brand-line); padding-top: 15px; margin-top: 15px;">
+                ✦ Embroidery Compatible &bull; Suitable for fashion collections, merchandise, and winter apparel lines.
+            </p>
+        </div>
+        <div class="image-frame" style="height: 100%; min-height: 320px;">
+            <img src="images/hoodie.png" alt="Heavy Fleece Sample Execution">
+        </div>
+    </div>
+    <div class="footer"><div class="footer-logo">LEOE / APPAREL CORE</div><div class="footer-page">05</div></div>
+</div>
+
+<div class="slide-container">
+    <div>
+        <span class="luxury-tag">05 / Application Labs</span>
+        <h2>Customization Studio</h2>
+    </div>
+    <div style="margin-bottom: 20px;">
+        <p style="font-size: 14px; color: var(--brand-black); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Customization Services</p>
+        <p style="font-size: 13px;">We provide complete apparel customization solutions tailored for brands, stores, and businesses.</p>
+    </div>
+    <div class="grid-2" style="flex-grow: 1; align-items: stretch; margin-bottom: 10px;">
+        <div class="image-frame" style="height: 100%; min-height: 280px;">
+            <img src="images/alll.png" alt="Industrial Machine Head Array">
+        </div>
+        <div style="padding-top: 5px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div class="thin-divider"></div>
+                <h3>Services Include</h3>
+                <ul class="spec-list" style="margin-bottom: 0;">
+                    <li style="font-size: 12px; margin-bottom: 12px;">Embroidery</li>
+                    <li style="font-size: 12px; margin-bottom: 12px;">DTF Printing</li>
+                    <li style="font-size: 12px; margin-bottom: 12px;">Custom Brand Logos</li>
+                    <li style="font-size: 12px; margin-bottom: 12px;">Custom Patches</li>
+                    <li style="font-size: 12px; margin-bottom: 0;">Premium Packaging</li>
+                </ul>
+            </div>
+            <p style="font-size: 11px; font-weight: 500; color: var(--brand-muted); border-top: 1px solid var(--brand-line); padding-top: 15px; margin-top: 15px;">
+                Private label support available for growing clothing brands.
+            </p>
+        </div>
+    </div>
+    <div class="footer"><div class="footer-logo">LEOE / REFINEMENT</div><div class="footer-page">06</div></div>
+</div>
+
+<div class="slide-container">
+    <div>
+        <span class="luxury-tag">06 / Material Science</span>
+        <h2>Fabric &amp; Quality</h2>
+    </div>
+    <div style="margin-bottom: 20px;">
+        <p style="font-size: 14px; color: var(--brand-black); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Fabric &amp; Quality Standards</p>
+        <p style="font-size: 13px;">At LEOE, every product is developed with attention to fabric quality, finishing, and production consistency.</p>
+    </div>
+    <div class="grid-2" style="flex-grow: 1; margin-bottom: 20px; gap: 20px;">
+        <div style="background-color: var(--brand-purple-light); padding: 25px; border: 1px solid var(--brand-line);">
+            <h3>Fabric Options</h3>
+            <ul class="spec-list" style="margin-bottom: 0;">
+                <li style="font-size: 12px; margin-bottom: 12px;">100% Cotton</li>
+                <li style="font-size: 12px; margin-bottom: 12px;">French Terry</li>
+                <li style="font-size: 12px; margin-bottom: 12px;">Fleece</li>
+                <li style="font-size: 12px; margin-bottom: 0;">Loop Knit</li>
+            </ul>
+        </div>
+        <div style="background-color: var(--brand-purple-light); padding: 25px; border-top: 2px solid var(--brand-purple); border-left: 1px solid var(--brand-line); border-right: 1px solid var(--brand-line); border-bottom: 1px solid var(--brand-line);">
+            <h3>Quality Standards</h3>
+            <ul class="spec-list" style="margin-bottom: 0;">
+                <li style="font-size: 12px; margin-bottom: 12px;">Shrink Controlled</li>
+                <li style="font-size: 12px; margin-bottom: 12px;">Durable Stitching</li>
+                <li style="font-size: 12px; margin-bottom: 12px;">Soft Fabric Finish</li>
+                <li style="font-size: 12px; margin-bottom: 0;">Export Grade Quality</li>
+            </ul>
+        </div>
+    </div>
+    <div class="image-frame" style="height: 220px;">
+        <img src="images/fabric.png" alt="Textile Engineering Quality Check">
+    </div>
+    <div class="footer"><div class="footer-logo">LEOE / MATERIALS</div><div class="footer-page">07</div></div>
+</div>
+
+<div class="slide-container">
+    <div>
+        <span class="luxury-tag">07 / Industrial Scaling</span>
+        <h2>Bulk Production</h2>
+    </div>
+    <div style="margin-bottom: 20px;">
+        <p style="font-size: 14px; color: var(--brand-black); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Bulk Production &amp; Export Support</p>
+        <p style="font-size: 13px;">LEOE supports small to large-scale apparel manufacturing for domestic and international clients.</p>
+    </div>
+    <div class="grid-2" style="flex-grow: 1; align-items: stretch; margin-bottom: 20px;">
+        <div style="padding-top: 5px;" class="mobile-stack-space">
+            <div class="thin-divider"></div>
+            <h3>We Support</h3>
+            <p style="font-size: 12px; font-weight: 500; color: var(--brand-black); line-height: 2; text-transform: uppercase; letter-spacing: 0.5px;">
+                Fashion Brands &bull; Boutiques &bull; Online Stores &bull; Corporate Orders &bull; Export Buyers
+            </p>
+        </div>
+        <div style="background-color: var(--brand-purple-light); padding: 25px; border: 1px solid var(--brand-line);">
+            <h3>Operations</h3>
+            <ul class="spec-list" style="margin-bottom: 0;">
+                <li style="font-size: 12px; margin-bottom: 10px;">Bulk Manufacturing</li>
+                <li style="font-size: 12px; margin-bottom: 10px;">Private Label Production</li>
+                <li style="font-size: 12px; margin-bottom: 10px;">Packaging Support</li>
+                <li style="font-size: 12px; margin-bottom: 10px;">Quality Control</li>
+                <li style="font-size: 12px; margin-bottom: 0;">Dispatch Coordination</li>
+            </ul>
+        </div>
+    </div>
+    <div class="image-frame" style="height: 260px;">
+        <img src="images/bulk.png" alt="LEOE Factory Logistics Hub">
+    </div>
+    <div class="footer"><div class="footer-logo">LEOE / EXPORT OPS</div><div class="footer-page">08</div></div>
+</div>
+
+<div class="slide-container">
+    <div>
+        <span class="luxury-tag">08 / Commercial Conditions</span>
+        <h2>MOQ &amp; Process</h2>
+    </div>
+    <div class="table-container" style="flex-grow: 1; margin-bottom: 20px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Line Category</th>
+                    <th>Minimum Order Metrics (MOQ)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Oversized T-Shirts</strong></td>
+                    <td>25 Pieces</td>
+                </tr>
+                <tr>
+                    <td><strong>Hoodies &amp; Sweatshirts</strong></td>
+                    <td>20 Pieces</td>
+                </tr>
+                <tr>
+                    <td><strong>Polo T-Shirts</strong></td>
+                    <td>25 Pieces</td>
+                </tr>
+                <tr>
+                    <td><strong>Custom Orders</strong></td>
+                    <td>Based on Requirement</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 35px; border-top: 1px solid var(--brand-line); padding-top: 25px; margin-bottom: 25px;">
+            <h3>Streamlined Order Flow</h3>
+            <p style="font-size: 12px; font-weight: 500; color: var(--brand-black); letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.8;">
+                1. Requirement &rarr; 2. Design Confirmation &rarr; 3. Production &rarr; 4. Quality Check &rarr; 5. Delivery
+            </p>
+        </div>
+        <div class="image-frame" style="height: 270px ; width:670px ;">
+            <img src="images/order.png" alt="Contact Segment Closer Hero Profile">
+        </div>
+    </div>
+    <div class="footer"><div class="footer-logo">LEOE / PIPELINES</div><div class="footer-page">09</div></div>
+</div>
+
+<div class="slide-container" style="justify-content: space-between; background-color: var(--brand-white);">
+    <div>
+        <div class="thin-divider" style="width: 40px; height: 1px;"></div>
+        <h3>09 / Gateway Log</h3>
+        <h1 style="font-size: 38px; font-family: var(--font-display); font-weight: 700; margin-top: 10px; color: var(--brand-purple); text-transform: none; letter-spacing: 0;">Let’s Build Something Great Together.</h1>
+    </div>
+    
+    <div class="grid-2" style="align-items: end; border-top: 1px solid var(--brand-purple); padding-top: 20px; margin-bottom: 20px; margin-top: 20px;">
+        <div class="mobile-stack-space">
+            <h2 style="font-size: 24px; margin-bottom: 5px; font-family: var(--font-body); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--brand-purple);">LEOE</h2>
+            <p style="font-size: 12px; color: var(--brand-muted); font-weight: 400; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                Premium Streetwear Manufacturing<br>
+                <span style="font-size: 11px; font-weight: 300; text-transform: none; letter-spacing: 0;">Custom Apparel &bull; Embroidery &bull; Wholesale &bull; Export Support</span>
+            </p>
+            <p style="font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--brand-black); font-weight: 500; line-height: 1.8;">
+                Instagram — @leoe.store<br>
+                WhatsApp — +91 9952010102
+            </p>
+        </div>
+        <div class="mobile-stack-space mobile-text-center" style="text-align: right;">
+            <p style="font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--brand-purple); font-weight: 600; margin-bottom: 10px;">
+                Location — Tamil Nadu, India.
+            </p>
+            <p style="font-size: 9px; font-family: var(--font-body); letter-spacing: 2px; color: var(--brand-gold); line-height: 1.6; font-weight: 600; text-transform: uppercase;">
+                PREMIUM QUALITY.<br>MODERN IDENTITY.<br>GLOBAL STANDARD.
+            </p>
+        </div>
+    </div>
+    
+    <div class="image-frame" style="height: 200px;">
+        <img src="images/loho.jpeg" alt="Contact Segment Closer Hero Profile">
+    </div>
+    <div class="footer"><div class="footer-logo">LEOE / ACCOUNTS</div><div class="footer-page">10</div></div>
+</div>
+
+</body>
+</html>
